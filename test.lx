@@ -1,0 +1,19 @@
+-- Test colon syntax support
+local obj = {}
+
+obj.greet = function(self, name)
+    print("Hello", name, "from", self)
+end
+
+print("Test 1: dot syntax")
+obj.greet(obj, "Alice")
+
+print("\nTest 2: colon syntax")
+obj:greet("Bob")
+
+print("\nTest 3: function definition with colon")
+function obj:saybye(name)
+    print("Goodbye", name)
+end
+
+obj:saybye("Charlie")
